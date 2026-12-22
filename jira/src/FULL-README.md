@@ -17,9 +17,9 @@
    .\Start-CopilotJira.ps1 -Full -EnableWrites -BaseUrl 'https://jira.example.com'
    ```
 
-   Cloud 则加 `-Edition Cloud -Email 'name@example.com'`，使用站点 URL 和支持该 URL 的 API token。内网 CA 可用 `-CaFile 'C:\path\corp-ca.pem'`；始终校验 TLS，不跟随重定向。
+   Cloud 则加 `-Edition Cloud -Email 'name@example.com'`，使用站点 URL 和支持该 URL 的 API token。内网 CA 可用 `-CaFile '<CA 证书文件路径>'`；始终校验 TLS，不跟随重定向。
 3. 在启动时的隐藏提示输入令牌。令牌不会存进聊天、命令行、项目配置文件或 SoniXChat 凭据库，但会进入 VS Code 进程环境，其扩展或子进程可能访问；请使用可信工作区、扩展和 Copilot 工具，采用最小权限令牌。不要给未审核的脚本、终端命令或其他 MCP 授权。
-4. 脚本会打开 `full-workspace`。查看 `Chat: Open Customizations` → **MCP Servers** 的 `jira-full`，先用 `jira_myself` 检查账号。要在自己项目用，手动把 `full-workspace/.mcp.json` 的 `jira-full` 合并进项目根目录 `.mcp.json` 或已批准的 Copilot Global 配置（保留原有条目）；启动加 `-Workspace 'D:\path\project'`。移动服务文件后更新配置里的绝对脚本路径。服务为本机运行，不面向终端代理、WSL、远程 SSH 或容器会话。
+4. 脚本会打开 `full-workspace`。查看 `Chat: Open Customizations` → **MCP Servers** 的 `jira-full`，先用 `jira_myself` 检查账号。要在自己项目用，手动把 `full-workspace/.mcp.json` 的 `jira-full` 合并进项目根目录 `.mcp.json` 或已批准的 Copilot Global 配置（保留原有条目）；启动加 `-Workspace '<工作区目录>'`。移动服务文件后更新配置里的绝对脚本路径。服务为本机运行，不面向终端代理、WSL、远程 SSH 或容器会话。
 
 ## 每次怎么确认
 
@@ -29,7 +29,7 @@
 
 ## 附件
 
-默认不启用附件目录。加 `-AttachmentDir 'D:\JiraFiles'`，目录必须已经存在、由操作者控制，不要使用其他进程可写或共享的目录。上传还需 `-EnableWrites`。只接受该目录下的普通文件名，每个文件上限 8 MiB，每个文件一项；不接受客户端指定绝对路径、子目录或下载网址。下载保存为 `附件ID-文件名`，必须先勾选，不覆盖现有文件。Cloud 下载走只受信 Jira 的无跳转接口；DC 文件内容端点也必须匹配配置站点和附件 ID。写入或保存多份附件不是事务；若中途失败，工具报告已完成项并停止。
+默认不启用附件目录。加 `-AttachmentDir '<允许的附件目录>'`，目录必须已经存在、由操作者控制，不要使用其他进程可写或共享的目录。上传还需 `-EnableWrites`。只接受该目录下的普通文件名，每个文件上限 8 MiB，每个文件一项；不接受客户端指定绝对路径、子目录或下载网址。下载保存为 `附件ID-文件名`，必须先勾选，不覆盖现有文件。Cloud 下载走只受信 Jira 的无跳转接口；DC 文件内容端点也必须匹配配置站点和附件 ID。写入或保存多份附件不是事务；若中途失败，工具报告已完成项并停止。
 
 ## 验证
 

@@ -1,6 +1,6 @@
 # SoniXChat Jira 全量 MCP 迁移范围
 
-基线：本机 `D:\tools\SoniXChat\bin\extensions\agent_tools\official_jira_tools\main.py` 的 `JiraToolPack.register_tools()` 与 `manifest.json`（0.1.1）。另有 `jira_ext_tools`，其六个工具的名称和主要用途已由官方包覆盖，不重复对 Copilot 注册；如有依赖旧扩展特有参数或行为，另行核对。现有 `jira-readonly` 的 4 个工具保持不变。`jira-full` 的运行办法、实现差异及验证状态见 [FULL-README.md](FULL-README.md)；本文不代表组织审批。
+迁移范围以 Jira 查询、写入和附件操作的功能清单为准；不保证与旧工具的参数完全兼容。历史 MCP 版的运行办法和实现差异见 [FULL-README.md](FULL-README.md)；当前仓库提供的是 [VS Code 原生扩展](README.md)。本文不代表组织审批。
 
 | 类别 | 全量 MCP 工具 | 验收重点 |
 |---|---|---|
